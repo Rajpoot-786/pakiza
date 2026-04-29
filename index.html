@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+  overflow: hidden;
+}
+
+/* BALLONS */
+.balloon {
+  width: 90px;
+  height: 120px;
+  background: #ff4d6d;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 20px;
+  cursor: pointer;
+  position: relative;
+}
+
+.balloon::after {
+  content: '';
+  width: 2px;
+  height: 60px;
+  background: black;
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+}
+
+/* MESSAGE */
+#message {
+  display: none;
+  margin-top: 15%;
+  font-size: 30px;
+  color: white;
+}
+
+/* HEARTS */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+
+/* LETTER BOX */
+#letterBox {
+  display: none;
+  background: white;
+  padding: 20px;
+  margin: 20px auto;
+  width: 80%;
+  border-radius: 10px;
+  color: black;
+}
+
+/* BUTTON */
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #ff2e63;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b6c3f3c3.mp3" type="audio/mpeg">
+</audio>
+
+<div id="balloons">
+  <div class="balloon" onclick="pop(this)"></div>
+  <div class="balloon" onclick="pop(this)"></div>
+  <div class="balloon" onclick="pop(this)"></div>
+</div>
+
+<h1 id="message"></h1>
+
+<div id="letterBox">
+  <h2>💌 A Special Letter</h2>
+  <p>
+    You are the most beautiful part of life.<br>
+    Every moment with you is a memory I never want to lose.<br><br>
+    Happy Birthday Pakeeza ❤️<br>
+    From Shah
+  </p>
+</div>
+
+<button id="openBtn" style="display:none" onclick="openLetter()">
+Open Surprise Letter
+</button>
+
+<script>
+let count = 0;
+
+function pop(el) {
+  el.style.display = "none";
+  count++;
+
+  if(count === 3) {
+    startHearts();
+    startFireworks();
+    showMessage();
+    document.getElementById("music").play();
+    document.getElementById("openBtn").style.display = "inline-block";
+  }
+}
+
+/* MESSAGE */
+function showMessage() {
+  let msg = document.getElementById("message");
+  msg.style.display = "block";
+  msg.innerHTML = "Happy Birthday Pakeeza ❤️";
+}
+
+/* HEARTS */
+function startHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤";
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+
+/* FIREWORKS */
+function startFireworks() {
+  setInterval(() => {
+    let f = document.createElement("div");
+    f.innerHTML = "✨";
+    f.style.position = "absolute";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.top = Math.random() * 50 + "vh";
+    f.style.fontSize = "25px";
+    document.body.appendChild(f);
+
+    setTimeout(() => f.remove(), 1000);
+  }, 200);
+}
+
+/* LETTER */
+function openLetter() {
+  document.getElementById("letterBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>
